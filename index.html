@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Confidential Chats 🔒</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    text-align: center;
+    width: 90%;
+    max-width: 350px;
+}
+
+.hidden {
+    display: none;
+}
+
+input {
+    padding: 12px;
+    width: 80%;
+    border-radius: 25px;
+    border: none;
+    font-size: 16px;
+    margin-top: 15px;
+    outline: none;
+    text-align: center;
+}
+
+button {
+    margin-top: 20px;
+    padding: 14px 35px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #e63946;
+    color: white;
+    cursor: pointer;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.wish {
+    display: none;
+    animation: fadeIn 1.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.85); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    font-size: 32px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.snow {
+    position: absolute;
+    top: -10px;
+    font-size: 14px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Fake Password Screen -->
+    <div id="lockScreen">
+        <h1>🔒 Confidential Chats</h1>
+        <p>Enter password to continue</p>
+        <input type="password" placeholder="Enter password">
+        <br>
+        <button onclick="unlock()">Unlock</button>
+    </div>
+
+    <!-- Click Me Screen -->
+    <div id="clickScreen" class="hidden">
+        <button id="openBtn">🎁 Click Me 🎁</button>
+    </div>
+
+    <!-- Wish Screen -->
+    <div class="wish" id="wishBox">
+        <h1>🎄 Merry Christmas 🎄</h1>
+        <p>
+            Dear <b>My Amazing Friends</b> ❤️<br><br>
+            May your holidays be filled with joy,
+            laughter, and warmth ✨<br><br>
+            With love,<br>
+            <b>— Rudraksh 🎅</b>
+        </p>
+        <h2>🎄✨🎅</h2>
+    </div>
+
+</div>
+
+<audio id="music" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const lockScreen = document.getElementById("lockScreen");
+const clickScreen = document.getElementById("clickScreen");
+const btn = document.getElementById("openBtn");
+const wish = document.getElementById("wishBox");
+const music = document.getElementById("music");
+
+function unlock() {
+    lockScreen.style.display = "none";
+    clickScreen.style.display = "block";
+}
+
+btn.addEventListener("click", () => {
+    clickScreen.style.display = "none";
+    wish.style.display = "block";
+    music.play();
+    startSnow();
+});
+
+function startSnow() {
+    for (let i = 0; i < 40; i++) {
+        let snow = document.createElement("div");
+        snow.className = "snow";
+        snow.innerHTML = "❄";
+        snow.style.left = Math.random() * 100 + "vw";
+        snow.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        snow.style.fontSize = (Math.random() * 12 + 10) + "px";
+        document.body.appendChild(snow);
+    }
+}
+</script>
+
+</body>
+</html>
